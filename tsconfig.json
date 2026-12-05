@@ -33,6 +33,7 @@
     // "noPropertyAccessFromIndexSignature": true,
 
     // Recommended Options
+    "noEmit": true,
     "strict": true,
     "jsx": "react-jsx",
     "verbatimModuleSyntax": true,
