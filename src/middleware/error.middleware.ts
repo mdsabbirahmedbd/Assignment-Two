@@ -23,9 +23,10 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
   if (err?.code === "23505") {
     return res.status(409).json({ success: false, message: "Resource already exists" });
   }
-  if (err?.code === "22P02") {
-    return res.status(400).json({ success: false, message: "Invalid input" });
-  }
+const badInputCodes = ["22P02", "22003", "22007", "22008", "23502", "23514"];
+if (badInputCodes.includes(err?.code)) {
+  return res.status(400).json({ success: false, message: "Validation Error" });
+}
 
   console.error(err);
   return res.status(500).json({
