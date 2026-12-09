@@ -1,6 +1,6 @@
 import app from "./app";
 import config from "./config/env";
-import { initDB } from "./config/initDB"; // তোমার আসল import যেমন আছে
+import { initDB } from "./config/initDB"; 
 
 const StartServer = async () => {
   try {
